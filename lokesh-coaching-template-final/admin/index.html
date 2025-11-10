@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Lokesh Coaching Template</title>
+<style>
+body { font-family: 'Montserrat', sans-serif; background:#111; color:#fff; padding:40px; }
+h1 { color:#FFD700; }
+input, textarea { width:100%; padding:10px; margin:10px 0; border:none; border-radius:4px; }
+button { background:#FFD700; border:none; padding:10px 20px; cursor:pointer; font-weight:bold; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>Admin — Lokesh Coaching Template</h1>
+<p>Password protected. Enter password to edit content.</p>
+<input type="password" id="pass" placeholder="Password" />
+<button onclick="login()">Login</button>
+
+<div id="editor" style="display:none;">
+  <h2>Edit Site Text</h2>
+  <textarea id="configContent" rows="20"></textarea><br>
+  <button onclick="downloadConfig()">Download Updated config.json</button>
+</div>
+
+<script>
+const PASSWORD = "4321";
+function login() {
+  const val = document.getElementById('pass').value;
+  if(val === PASSWORD) {
+    document.getElementById('editor').style.display='block';
+    document.getElementById('pass').style.display='none';
+    event.target.style.display='none';
+    fetch('../data/config.json').then(r=>r.json()).then(j=>{
+      document.getElementById('configContent').value = JSON.stringify(j,null,2);
+    }).catch(()=>{
+      alert('Could not load config.json');
+    });
+  } else alert('Wrong password');
+}
+function downloadConfig() {
+  const blob = new Blob([document.getElementById('configContent').value], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'config.json';
+  a.click();
+}
+</script>
+</body>
+</html>
